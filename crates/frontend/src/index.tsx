@@ -1,16 +1,16 @@
 import { render } from 'preact'
 import { LocationProvider, Router, Route } from 'preact-iso'
-import { Suspense, lazy } from 'preact/compat'
+import { Suspense } from 'preact/compat'
 
 
-const Home = lazy(async () => (await import('./pages/Home/index')).Home)
-const LoginPage = lazy(async () => (await import('./pages/Login/index')).LoginPage)
-const UserPage = lazy(async () => (await import('./pages/Dash/User')).UserPage)
-const RegisterPage = lazy(async () => (await import('./pages/Register/index')).RegisterPage)
-const LinkList = lazy(async () => (await import('./pages/Dash/Links')).LinkList)
-const DomainsPage = lazy(async () => (await import('./pages/Dash/Domains')).DomainsPage)
-const SetupRouter = lazy(async () => (await import('./pages/Setup/index')).SetupRouter)
-const NotFound = lazy(async () => (await import('./pages/_404')).NotFound)
+import { Home } from './pages/Home/index'
+import { LoginPage } from './pages/Login/index'
+import { UserPage } from './pages/Dash/User'
+import { RegisterPage } from './pages/Register/index'
+import { LinkList } from './pages/Dash/Links'
+import { DomainsPage } from './pages/Dash/Domains'
+import { SetupRouter } from './pages/Setup/index'
+import { NotFound } from './pages/_404'
 
 
 import './style.scss'
