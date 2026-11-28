@@ -25,12 +25,14 @@ import { ThemeContextProvider } from './context/ThemeContext.js'
 
 const providers = [
 	ThemeContextProvider,
-	LocationProvider,
 	ConfigContextProvider,
 	LoginContextProvider,
 	ApiContextProvider,
 	DomainContextProvider,
 	DomainRepositoryContextProvider,
+	// Must wrap all providers that call useLocation() — ProviderComposer
+	// nests later entries outermost, so LocationProvider goes last.
+	LocationProvider,
 ]
 
 export function App() {
