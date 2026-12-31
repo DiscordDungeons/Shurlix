@@ -3,7 +3,7 @@ export class APIError extends Error {
 	error: any
 
 	constructor(message: any, statusCode: number) {
-		super(message)
+		super(message?.message ?? message)
 		this.name = 'APIError'
 		this.statusCode = statusCode
 		this.error = message
